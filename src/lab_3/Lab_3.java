@@ -14,6 +14,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
@@ -70,7 +71,7 @@ public class Lab_3 extends Application {
         gp.add(PasswordBox, 1, 3);
         
         Button register = new Button("Register");
-        register.setDisable(false);
+        register.setDisable(true);
         
         Button Clear = new Button("Clear");
         gp.add(register, 0, 4);
@@ -79,8 +80,63 @@ public class Lab_3 extends Application {
         final Text actiontarget = new Text();
         gp.add(actiontarget, 1, 6); 
         
+     
         
-         
+        FirstnameTextField.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent t) {
+                if(!FirstnameTextField.getText().isEmpty() && 
+                        !LastNameTextField.getText().isEmpty() &&
+                        !EmailTextField.getText().isEmpty()&&
+                        !PasswordBox.getText().isEmpty()) {
+                    register.setDisable(false);
+                }
+            }
+        }); {
+        
+    }
+        LastNameTextField.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent t) {
+                if(!FirstnameTextField.getText().isEmpty() && 
+                        !LastNameTextField.getText().isEmpty() &&
+                        !EmailTextField.getText().isEmpty()&&
+                        !PasswordBox.getText().isEmpty()) {
+                    register.setDisable(false);
+                }
+               
+            }
+        }); {
+        
+    }
+        EmailTextField.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent t) {
+                if(!FirstnameTextField.getText().isEmpty() && 
+                        !LastNameTextField.getText().isEmpty() &&
+                        !EmailTextField.getText().isEmpty()&&
+                        !PasswordBox.getText().isEmpty()) {
+                    register.setDisable(false);
+                }
+               
+            }
+        }); {
+        
+    }
+        PasswordBox.setOnKeyReleased(new EventHandler<KeyEvent>() {
+            @Override
+            public void handle(KeyEvent t) {
+                if(!FirstnameTextField.getText().isEmpty() && 
+                        !LastNameTextField.getText().isEmpty() &&
+                        !EmailTextField.getText().isEmpty()&&
+                        !PasswordBox.getText().isEmpty()) {
+                    register.setDisable(false);
+                }
+               
+            }
+        }); {
+        
+    }
         
         register.setOnAction(new EventHandler<ActionEvent>() {
         @Override
@@ -103,6 +159,7 @@ public class Lab_3 extends Application {
          LastNameTextField.clear();
          EmailTextField.clear();
          PasswordBox.clear();
+         register.setDisable(true);
         }
     });
         
